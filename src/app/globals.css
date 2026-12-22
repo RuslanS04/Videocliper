@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --canvas: #f3f4f8;
+  --surface: #ffffff;
+  --raised: #eff0f6;
+  --line: #e1e3ed;
+  --ink: #14151d;
+  --muted: #5f6478;
+  --accent: #6b47f5;
+  --accent-ink: #ffffff;
+  --accent-soft: #eeeaff;
+  --clip: #d97706;
+  --good: #15803d;
+  --bad: #dc2647;
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #0b0c12;
+  --surface: #12131c;
+  --raised: #1b1d29;
+  --line: #262938;
+  --ink: #eef0f7;
+  --muted: #949ab0;
+  --accent: #8b6dff;
+  --accent-ink: #ffffff;
+  --accent-soft: #221c42;
+  --clip: #fbbf24;
+  --good: #34d399;
+  --bad: #fb7185;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-clip: var(--clip);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, -apple-system, Roboto, sans-serif;
+  --font-mono: "Cascadia Mono", "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-feature-settings: "tnum";
+  }
+
+  /* Window drag region for the desktop title bar. */
+  .titlebar {
+    -webkit-app-region: drag;
+    padding-right: max(1.25rem, calc(100vw - env(titlebar-area-width, 100vw) + 0.5rem));
+  }
+  .titlebar button,
+  .titlebar a,
+  .titlebar input,
+  .titlebar .no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  input[type="range"] {
+    accent-color: var(--accent);
+  }
+
+  input,
+  select,
+  textarea {
+    color: var(--ink);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted);
+  }
+
+  select option {
+    background: var(--surface);
+  }
+}

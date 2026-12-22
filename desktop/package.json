@@ -1,0 +1,10 @@
+{
+  "name": "kesit",
+  "productName": "Kesit",
+  "version": "1.0.0",
+  "description": "Kesit — download and trim online videos",
+  "author": "Kesit",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js"
+}

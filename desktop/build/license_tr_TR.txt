@@ -1,0 +1,8 @@
+﻿KESİT — KULLANIM KOŞULLARI
+
+1. Kesit'i yalnızca sahibi olduğunuz veya indirme izniniz bulunan içerikler için kullanın.
+2. Platformların kullanım koşullarına ve yürürlükteki telif hakkı mevzuatına uyun.
+3. Kesit DRM korumalı içerikleri indirmez ve teknik koruma önlemlerini aşmaz.
+4. Videolar bilgisayarınızda yerel olarak işlenir. Hesap, abonelik, filigran veya harici işlem sunucusu yoktur.
+5. Kesit ilk açılışta yt-dlp (Unlicense), FFmpeg (GPL v3) ve Deno (MIT) bileşenlerini resmi GitHub sürümlerinden indirir. Bunlar kendi lisanslarına sahip bağımsız projelerdir.
+6. Yazılım, hiçbir garanti verilmeksizin "olduğu gibi" sunulur.
