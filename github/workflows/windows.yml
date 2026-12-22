@@ -1,0 +1,23 @@
+name: Windows build
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsx --test tests/unit.test.ts
+      - run: node scripts/build-desktop.mjs
+        env:
+          DATABASE_URL: postgresql://unused
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kesit-windows
+          path: release/*.exe
